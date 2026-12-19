@@ -9,7 +9,7 @@
 ![No backend](https://img.shields.io/badge/Backend-none-14213d)
 ![Built with](https://img.shields.io/badge/Built%20with-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-c8372d)
 
-[**Live demo**]([YOUR GITHUB PAGES LINK]) · [**Demo video**]([YOUR YOUTUBE LINK]) · [**Devpost**]([YOUR DEVPOST LINK])
+[**Live demo**](https://himshreyamondal-code.github.io/Unlearn/) · [**Demo video**]([YOUR YOUTUBE LINK]) · [**Devpost**]([YOUR DEVPOST LINK])
 
 ![Unlearn thumbnail](docs/thumbnail.jpeg)
 
