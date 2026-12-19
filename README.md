@@ -9,7 +9,7 @@
 ![No backend](https://img.shields.io/badge/Backend-none-14213d)
 ![Built with](https://img.shields.io/badge/Built%20with-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-c8372d)
 
-[**Live demo**](https://himshreyamondal-code.github.io/Unlearn/) · [**Demo video**]() ·
+[**Live demo**](https://himshreyamondal-code.github.io/Unlearn/) · [**Demo video**](https://youtu.be/_frK3JeptgI?si=H2TTTMGh8_TtQZGR) ·
 
 ![Unlearn thumbnail](docs/thumbnail.jpeg)
 
@@ -101,7 +101,7 @@ Q.push({
 
 ## Evaluation
 
-> - Tested with **3 classmates** on **19.12.2026**
+> - Tested with **6 classmates** on **19.12.2026**
 - **1** wrong ideas surfaced, **2** fixed on the retry, **3** correct answers flagged as guesses
 - Student feedback: "It helped me understand why my answer was wrong instead of just showing me the correct answer." · "The concept map makes it easier to identify which topics I need to improve."
 - What did not work: The pilot was small, with only three classmates, so the results are preliminary. The current version also relies on predefined multiple-choice misconceptions rather than analysing students' own written explanations.
