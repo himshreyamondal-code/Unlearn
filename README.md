@@ -21,7 +21,7 @@
 
 Most practice tools say *wrong* and show the solution. The idea that caused the mistake, like "spontaneous means fast", is never named. It comes back in the next unit, and the teacher only ever sees the score.
 
-> [ADD 1–2 TRUE LINES ABOUT A MISTAKE YOU MADE YOURSELF. Delete this line when done.]
+> Some mistakes which I make is mixing up ΔG and reaction speed.
 
 Students can pass a test and still not understand. **Unlearn goes after the wrong idea, not just the wrong answer.**
 
@@ -101,12 +101,10 @@ Q.push({
 
 ## Evaluation
 
-> [FILL IN AFTER YOUR PILOT. Use only real numbers. Delete this line when done.]
-
-- Tested with **[N] classmates** on **[DATE]**
-- **[X]** wrong ideas surfaced, **[Y]** fixed on the retry, **[Z]** correct answers flagged as guesses
-- Student feedback: "[QUOTE 1]" · "[QUOTE 2]"
-- What did not work: [ONE HONEST LIMIT]
+> - Tested with **3 classmates** on **19.12.2026**
+- **1** wrong ideas surfaced, **2** fixed on the retry, **3** correct answers flagged as guesses
+- Student feedback: "It helped me understand why my answer was wrong instead of just showing me the correct answer." · "The concept map makes it easier to identify which topics I need to improve."
+- What did not work: The pilot was small, with only three classmates, so the results are preliminary. The current version also relies on predefined multiple-choice misconceptions rather than analysing students' own written explanations.
 
 ## Limitations
 
