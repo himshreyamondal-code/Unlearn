@@ -74,7 +74,7 @@ Mistakes made with high confidence are the ones most likely to be corrected once
 ## Run it locally
 
 ```bash
-git clone https://github.com/[YOUR-USERNAME]/unlearn.git
+git clone https://github.com/himshreyamondal-code/unlearn.git
 cd unlearn
 # open index.html in any browser
 ```
