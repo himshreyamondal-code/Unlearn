@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unlearn</title>
+<meta name="claude:search" content="Unlearn is a study app for engineering students that finds the wrong idea behind a wrong answer. You answer a question, rate your confidence, and get a probing question instead of the solution. A personal misconception map tracks which ideas you fixed. Looks like a graph-paper lab notebook.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f9;--ink:#14213d;--mute:#5b6784;--line:#d5dde9;--card:#fff;--hi:#ffe66d;--red:#c8372d;--ok:#1f7a4d;--ac:#2446a8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101626;--ink:#e8edf8;--mute:#9aa6c4;--line:#232d48;--card:#18203a;--hi:#6b5d10;--red:#ff7b70;--ok:#5fd39a;--ac:#8fa8ff}}
+:root[data-theme="dark"]{--bg:#101626;--ink:#e8edf8;--mute:#9aa6c4;--line:#232d48;--card:#18203a;--hi:#6b5d10;--red:#ff7b70;--ok:#5fd39a;--ac:#8fa8ff}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+h1{font:600 2.2rem/1.1 Newsreader,Georgia,serif;margin:8px 0 4px}
+.tag{color:var(--mute);margin:0 0 18px}
+nav{display:flex;gap:8px;margin-bottom:16px}
+nav button,.opt,.go{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:10px 14px;cursor:pointer;text-align:left}
+nav button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:18px;margin-bottom:14px}
+.topic{color:var(--mute);font-size:.9rem;margin:0 0 6px}
+.q{font:400 1.3rem/1.35 Newsreader,Georgia,serif;margin:0 0 14px}
+.conf{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;color:var(--mute)}
+.conf button{font:inherit;border:1.5px solid var(--mute);background:transparent;color:var(--ink);border-radius:20px;padding:4px 12px;cursor:pointer}
+.conf button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+.opts{display:grid;gap:8px}
+.opt{width:100%}
+.opt:disabled{opacity:.55;cursor:default}
+.opt.bad{border-color:var(--red);text-decoration:line-through}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.note{border-left:5px solid var(--red);background:var(--card);padding:12px 14px;margin-top:14px}
+.note mark{background:var(--hi);color:var(--ink);padding:0 3px}
+.ask{font:italic 400 1.1rem/1.4 Newsreader,Georgia,serif;margin:8px 0 0}
+.res{margin-top:14px;padding:12px 14px;border-left:5px solid var(--ok);background:var(--card)}
+.go{background:var(--ac);color:#fff;border-color:var(--ac);margin-top:14px;text-align:center}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ok)}
+.row{margin-bottom:16px}
+.row b{font-weight:600}
+.small{color:var(--mute);font-size:.9rem}
+textarea{width:100%;min-height:90px;font:13px/1.4 monospace;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:8px}
+svg text{font:600 12px "Instrument Sans",sans-serif;fill:var(--ink)}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--mute);margin:8px 0}
+.lg i{display:inline-block;width:12px;height:12px;border:1.5px solid var(--ink);border-radius:3px;margin-right:4px;vertical-align:-1px}
+.hb{display:flex;gap:8px;flex-wrap:wrap}.hb .go{margin-top:6px;flex:1 1 150px}
+@media (prefers-reduced-motion:no-preference){.note,.res{animation:in .25s ease-out}@keyframes in{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<main>
+<h1>Unlearn</h1>
+<p class="tag">Don’t just fix the answer. Find the idea that produced it.</p>
+<div class="card"><b>Most apps mark you wrong. Unlearn asks why.</b><p class="small">Short on time? Open a finished example in one tap. It is sample data, and your own progress is never touched.</p><details><summary>Why it works</summary><p class="small">Mistakes made with high confidence are the ones most likely to be corrected once a student sees why they were wrong (the hypercorrection effect, Butterfield and Metcalfe, 2001). That is why Unlearn asks how sure you are, and why it asks a question before it gives an answer.</p></details>
+<div class="hb"><button class="go" id="hs">See a sample student</button><button class="go" id="hc">See a sample class</button></div></div>
+<nav>
+<button id="tp" aria-pressed="true">Practice</button>
+<button id="tm" aria-pressed="false">My map</button>
+<button id="tc" aria-pressed="false">Class view</button>
+</nav>
+<div id="app"></div>
+</main>
+<script>
+var M={
+speed:{n:"Spontaneous means fast",p:"Diamond turning into graphite has ΔG < 0. Why is a diamond still sparkling after a million years?"},
+dh:{n:"ΔG is the same as heat released",p:"ΔG = ΔH − TΔS. Can a reaction with ΔH > 0 still have ΔG < 0? When?"},
+eq:{n:"ΔG < 0 means equilibrium",p:"At equilibrium nothing changes overall. What is ΔG at that point?"},
+lin:{n:"Forgets that d is squared",p:"I has units of length⁴. Does A·d give length⁴ or length³?"},
+sub:{n:"Shifting the axis away lowers I",p:"Is I smallest about the centroid or about any other parallel axis? So which way does moving away change it?"},
+mul:{n:"Multiplies instead of adding",p:"If d = 0 the axis passes through the centroid. Should I become 0 or stay I<sub>c</sub>?"},
+cat:{n:"Mixes up anode and cathode",p:"An Ox, Red Cat. Which electrode hosts oxidation?"},
+sb:{n:"Electrons travel through the salt bridge",p:"Electrons can’t swim through a solution. What does the salt bridge carry instead, and why is it needed?"},
+pos:{n:"The anode is always positive",p:"In a galvanic cell the anode is where electrons are produced. Would that electrode be negative or positive?"},
+zero:{n:"Uniform chains give PDI = 0",p:"If every chain has mass M, what are Mw and Mn? What is their ratio?"},
+lt:{n:"Mw can be smaller than Mn",p:"Mw weights heavy chains more than Mn does. Can it ever come out lower?"},
+und:{n:"No spread means PDI is undefined",p:"Here Mn and Mw are both just M. Is M/M defined?"},
+rub:{n:"Below Tg it turns rubbery",p:"Think of a rubber band dipped in liquid nitrogen. Cold means chains frozen or free to move?"},
+melt:{n:"Tg is the melting point",p:"Tm belongs to crystals. Does a fully amorphous polymer have a sharp melting point?"},
+cry:{n:"Cooling past Tg creates order",p:"Amorphous means no long-range order. Does cooling past Tg build order or just freeze the chains?"},
+brk:{n:"Vulcanization breaks chains",p:"Tyres are vulcanized. Would softer, weaker rubber survive a road?"},
+thp:{n:"Vulcanized rubber is a thermoplastic",p:"Cross-linked networks can’t flow when heated. Can you re-melt and remould a car tyre?"},
+db:{n:"Sulfur removes all double bonds",p:"Only a few percent of the sites get sulfur bridges. Does that remove every double bond?"},
+rac:{n:"Mixes up SN1 and SN2",p:"SN2 is one concerted step. Is there ever a flat carbocation for the nucleophile to hit from both sides?"},
+ret:{n:"Attack from the same side as the leaving group",p:"The nucleophile avoids the crowded, negative leaving group. Which side does that favour, front or back?"}
+};
+var Q=[
+{t:"Thermodynamics",q:"A reaction has ΔG < 0 at 298 K. What can you conclude?",o:[["It will happen quickly","speed"],["It is spontaneous, but the rate is unknown",0],["It is exothermic","dh"],["It is at equilibrium","eq"]],c:1,e:"ΔG < 0 says the process is thermodynamically allowed. Speed is kinetics (activation energy). ΔG = 0 is equilibrium."},
+{t:"Mechanics",q:"A plane figure has area A and centroidal moment of inertia I<sub>c</sub>. About a parallel axis a distance d from the centroid, I equals:",o:[["I<sub>c</sub> + A·d","lin"],["I<sub>c</sub> + A·d²",0],["I<sub>c</sub> − A·d²","sub"],["I<sub>c</sub> · d²","mul"]],c:1,e:"Parallel axis theorem: I = I<sub>c</sub> + A·d². The centroidal axis gives the minimum, so any shift adds to I."},
+{t:"Electrochemistry",q:"Which statement about a galvanic cell is true?",o:[["Oxidation happens at the anode and electrons flow anode → cathode",0],["Oxidation happens at the cathode","cat"],["Electrons flow through the salt bridge","sb"],["The anode is always the positive electrode","pos"]],c:0,e:"Anode = oxidation, electrons leave it through the wire. In a galvanic cell the anode is negative. The salt bridge moves ions to keep charge balanced."},
+{t:"Polymers",q:"Every chain in a polymer sample has exactly the same length. Its PDI (Mw/Mn) is:",o:[["0","zero"],["1",0],["Less than 1","lt"],["Undefined","und"]],c:1,e:"If all chains have mass M then Mw = Mn = M, so PDI = 1. Real polymers have PDI > 1 because Mw ≥ Mn."},
+{t:"Polymers",q:"Below its Tg, an amorphous polymer is:",o:[["Hard and glassy",0],["Soft and rubbery","rub"],["Molten","melt"],["Crystalline","cry"]],c:0,e:"Below Tg the chain segments are frozen, so the polymer is glassy. Above Tg it turns rubbery. Tm applies only to crystalline regions."},
+{t:"Polymers",q:"Vulcanizing natural rubber with sulfur mainly:",o:[["Adds cross-links between chains, raising strength and elasticity",0],["Breaks chains to make it softer","brk"],["Makes it a re-meltable thermoplastic","thp"],["Removes all the double bonds","db"]],c:0,e:"Sulfur bridges cross-link the chains into a network: stronger, more elastic, no longer re-meltable."},
+{t:"Organic chemistry",q:"At a chiral carbon, an SN2 reaction gives:",o:[["Racemization","rac"],["Retention","ret"],["Inversion of configuration",0]],c:2,e:"SN2 is a single concerted step with backside attack, so the configuration inverts. Racemization is typical of SN1."}
+];
+var N={A:["Spontaneity (ΔG)",90,50,["speed","dh","eq"]],H:["SN2 stereochemistry",270,50,["rac","ret"]],G:["Parallel axis theorem",90,130,["lin","sub","mul"]],B:["Redox: anode, cathode",90,210,["cat","pos"]],C:["Galvanic cells",90,290,["sb"]],D:["Molar mass averages",270,130,["zero","lt","und"]],E:["Glass transition",270,210,["rub","melt","cry"]],F:["Cross-linking",270,290,["brk","thp","db"]]};
+var ED=[["B","C"],["D","E"],["E","F"]],QN=[["A"],["G"],["B","C"],["D"],["E"],["F"],["H"],["Z"],["R"]];
+N.Z=["Zener regulation",90,370,["zf","zb"]];N.R=["Rectifier output",270,370,["fw50","fw25","fwdc"]];
+M.zf={n:"Regulation happens in forward bias",p:"A forward-biased diode drops about 0.7 V whatever you do. Can that give a 5.1 V or 12 V reference?"};
+M.zb={n:"It regulates before breakdown",p:"Below breakdown a reverse-biased diode blocks current. What holds the voltage steady there?"};
+M.fw50={n:"Output frequency equals input frequency",p:"A full-wave rectifier flips the negative half-cycle. How many peaks appear per input cycle?"};
+M.fw25={n:"Rectifying halves the frequency",p:"More peaks per cycle means a higher or a lower frequency?"};
+M.fwdc={n:"Rectified output is pure DC",p:"Is the output flat, or does it still pulse? That pulsing is why we add a filter capacitor."};
+Q.push({t:"Electronics",q:"A Zener diode works as a voltage regulator when it is:",o:[["Forward biased above 0.7 V","zf"],["Reverse biased, in its breakdown region",0],["Reverse biased, below breakdown","zb"]],c:1,e:"In reverse breakdown the voltage stays almost constant over a wide range of current. That is the regulating action."},{t:"Electronics",q:"A full-wave rectifier is fed from a 50 Hz supply. The ripple frequency at its output is:",o:[["50 Hz","fw50"],["25 Hz","fw25"],["100 Hz",0],["0 Hz, pure DC","fwdc"]],c:2,e:"Both half-cycles are used, so there are two peaks per input cycle: 100 Hz. A filter capacitor is still needed to smooth the ripple."});
+var Q0=Q.slice(),QN0=QN.slice();
+function wk(){for(var k in N){var t=st(k);if(t==="blind"||t==="weak")return 1}return 0}
+function retest(){var ix=[];for(var x=0;x<Q0.length;x++){if(QN0[x].some(function(n){var t=st(n);return t==="blind"||t==="weak"}))ix.push(x)}if(!ix.length)return;setv("p");Q=ix.map(function(x){return Q0[x]});QN=ix.map(function(x){return QN0[x]});i=0;go()}
+function st(k){var h=0,u=0,b=0,m=N[k][3];for(var x=0;x<m.length;x++){var d=S.h[m[x]];if(d){h=1;if(d.f<d.s){u=1;if(d.sure>0)b=1}}}return b?"blind":u?"weak":h?"fixed":S.a[k]?"solid":"new"}
+function good(t){return t==="fixed"||t==="solid"}
+function graph(){var fl={blind:"color-mix(in srgb,var(--red) 32%,var(--card))",weak:"var(--hi)",fixed:"color-mix(in srgb,var(--ok) 30%,var(--card))",solid:"color-mix(in srgb,var(--ok) 30%,var(--card))",new:"var(--card)"},s="<div class=\"card\"><b>Your concept map</b><p class=\"small\">Arrows point from a prerequisite to the idea built on it.</p><svg viewBox=\"0 0 360 410\" width=\"100%\" role=\"img\" aria-label=\"Concept map coloured by how well you know each idea\"><defs><marker id=\"ar\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L8 4L0 8z\" style=\"fill:var(--mute)\"/></marker></defs>";
+for(var e=0;e<ED.length;e++){var p=N[ED[e][0]],c=N[ED[e][1]],tl=st(ED[e][0]),bad=(tl==="blind"||tl==="weak")&&!good(st(ED[e][1]));
+s+="<line x1=\""+p[1]+"\" y1=\""+(p[2]+22)+"\" x2=\""+c[1]+"\" y2=\""+(c[2]-25)+"\" style=\"stroke:"+(bad?"var(--red)":"var(--mute)")+"\" stroke-width=\"2\""+(bad?" stroke-dasharray=\"5 4\"":"")+" marker-end=\"url(#ar)\"/>"}
+for(var k in N){var v=N[k];s+="<rect x=\""+(v[1]-80)+"\" y=\""+(v[2]-22)+"\" width=\"160\" height=\"44\" rx=\"6\" style=\"fill:"+fl[st(k)]+";stroke:var(--ink)\" stroke-width=\"1.5\"/><text x=\""+v[1]+"\" y=\""+(v[2]+4)+"\" text-anchor=\"middle\">"+v[0]+"</text>"}
+return s+"</svg><div class=\"lg\"><span><i style=\"background:var(--red)\"></i>Blind spot (sure but wrong)</span><span><i style=\"background:var(--hi)\"></i>Weak</span><span><i style=\"background:var(--ok)\"></i>Fixed or solid</span><span><i></i>Not tested</span></div><p class=\"small\">A dashed red arrow means a shaky prerequisite is holding back the idea it leads to. Fix the one at the tail first.</p></div>"}
+function cls(){$("app").innerHTML="<div class=\"card\"><b>Class view</b><p class=\"small\">Paste one share code per line, from each student’s My map tab. Nothing leaves your device.</p><textarea id=\"in\" placeholder=\"Paste codes here\"></textarea><button class=\"go\" id=\"an\">Show class results</button></div><div id=\"out\"></div>";
+$("an").onclick=function(){var L=$("in").value.split(/\s+/).filter(Boolean),n=0,A={},s=0,f=0,sb=0;
+L.forEach(function(c){try{var d=JSON.parse(atob(c));n++;for(var k in d){if(!M[k])continue;var x=A[k]||(A[k]={st:0,s:0,f:0});x.st++;x.s+=d[k].s;x.f+=d[k].f;s+=d[k].s;f+=d[k].f;if(d[k].sure&&d[k].f<d[k].s)sb++}}catch(e){}});
+if(!n){$("out").innerHTML="<div class=\"card\">No valid codes found. Each code comes from a student’s My map tab.</div>";return}
+var ks=Object.keys(A).sort(function(a,b){return A[b].st-A[a].st}),h="<div class=\"card\"><b>"+n+" students: "+(s?Math.round(100*f/s):0)+"% of wrong ideas fixed after a hint</b><p class=\"small\">"+sb+" sure-but-still-wrong ideas across the class.</p></div>";
+ks.slice(0,6).forEach(function(k){var a=A[k];h+="<div class=\"row\"><b>"+M[k].n+"</b><div class=\"bar\"><i style=\"width:"+Math.round(100*a.st/n)+"%\"></i></div><span class=\"small\">"+a.st+" of "+n+" students, fixed "+Math.round(100*a.f/a.s)+"% of the time</span></div>"});
+$("out").innerHTML=h}}
+var SM=[{speed:{s:2,f:1,sure:2},sub:{s:1,f:0,sure:1},rub:{s:2,f:0,sure:1},sb:{s:1,f:1,sure:1}},{speed:{s:1,f:1,sure:1},rub:{s:1,f:0,sure:1},zero:{s:1,f:1,sure:0},thp:{s:1,f:0,sure:1}},{speed:{s:1,f:0,sure:1},melt:{s:1,f:1,sure:0},lin:{s:1,f:1,sure:0},rac:{s:1,f:0,sure:1}}];
+var demo=false;
+function loadReal(){S={h:{},a:{},done:0};try{var r=localStorage.getItem(K);if(r)S=JSON.parse(r)}catch(e){}S.a=S.a||{};S.h=S.h||{}}
+function sample(){demo=true;S={h:JSON.parse(JSON.stringify(SM[0])),a:{A:1,D:1},done:7};setv("m")}
+function sclass(){setv("c");$("in").value=SM.map(function(x){return btoa(JSON.stringify(x))}).join("\n");$("an").click()}
+var K="unlearn:v1",S={h:{},done:0},i=0,conf="sure",tr=0,wrongIdx=[],view="p",state="ask";
+try{var r=localStorage.getItem(K);if(r)S=JSON.parse(r)}catch(e){}
+S.a=S.a||{};S.h=S.h||{};
+function save(){if(demo)return;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function hit(m){var h=S.h[m]||(S.h[m]={s:0,f:0,sure:0});h.s++;if(conf==="sure")h.sure++;save();return h}
+function pick(k){
+var q=Q[i],o=q.o[k],box=$("fb");
+if(k===q.c){
+if(tr>0){var h=S.h[lastM];if(h){h.f++}}
+S.done++;save();state="done";
+if(tr===0&&conf==="sure")QN[i].forEach(function(n){S.a[n]=1});save();var lucky=tr===0&&conf==="guess"?"<p class=\"small\">You were guessing, so treat this one as unproven and come back to it.</p>":"";
+var msg=tr>0?"Fixed. You changed your own mind, which sticks better than being told.":"Correct.";
+box.innerHTML="<div class=\"res\"><b>"+msg+"</b><p>"+q.e+"</p>"+lucky+"</div><button class=\"go\" id=\"nx\">"+(i<Q.length-1?"Next question":"See my map")+"</button>";
+$("nx").onclick=function(){if(i<Q.length-1){i++;go()}else{setv("m")}};
+}else{
+if(tr===0){lastM=o[1];hit(o[1])}
+tr++;wrongIdx.push(k);
+if(tr>=2){state="done";S.done++;save();
+box.innerHTML="<div class=\"res\"><b>Not yet. Here is the idea.</b><p>"+q.e+"</p></div><button class=\"go\" id=\"nx\">"+(i<Q.length-1?"Next question":"See my map")+"</button>";
+$("nx").onclick=function(){if(i<Q.length-1){i++;go()}else{setv("m")}};
+}else{
+var m=M[o[1]];
+box.innerHTML="<div class=\"note\"><span class=\"small\">Your thinking</span><br><mark>"+m.n+"</mark><p class=\"ask\">"+m.p+"</p><p class=\"small\">Think about it, then try again. No answer shown yet.</p></div>";
+}
+}
+var btns=document.querySelectorAll(".opt");
+for(var j=0;j<btns.length;j++){if(wrongIdx.indexOf(j)>-1){btns[j].classList.add("bad");btns[j].disabled=true}
+if(state==="done"){btns[j].disabled=true;if(j===q.c)btns[j].classList.add("good")}}
+}
+var lastM=null;
+function go(){
+tr=0;wrongIdx=[];state="ask";conf="sure";
+var q=Q[i],h="<div class=\"card\"><p class=\"topic\">"+q.t+" · question "+(i+1)+" of "+Q.length+"</p><p class=\"q\">"+q.q+"</p>"+
+"<div class=\"conf\">How sure are you? <button id=\"c1\" aria-pressed=\"true\">Sure</button><button id=\"c2\" aria-pressed=\"false\">Guessing</button></div><div class=\"opts\">";
+for(var k=0;k<q.o.length;k++)h+="<button class=\"opt\" data-k=\""+k+"\">"+q.o[k][0]+"</button>";
+h+="</div><div id=\"fb\"></div></div>";
+$("app").innerHTML=h;
+$("c1").onclick=function(){conf="sure";$("c1").setAttribute("aria-pressed","true");$("c2").setAttribute("aria-pressed","false")};
+$("c2").onclick=function(){conf="guess";$("c2").setAttribute("aria-pressed","true");$("c1").setAttribute("aria-pressed","false")};
+var b=document.querySelectorAll(".opt");
+for(var j=0;j<b.length;j++)b[j].onclick=function(){pick(+this.getAttribute("data-k"))};
+}
+function map(){
+var ks=Object.keys(S.h),tot=0,fx=0,h="",gm=(demo?"<div class=\"note\" style=\"margin:0 0 14px\"><b>Sample student.</b> This is demo data, not a real learner.</div>":"")+graph();
+for(var a=0;a<ks.length;a++){tot+=S.h[ks[a]].s;fx+=S.h[ks[a]].f}
+if(!ks.length){$("app").innerHTML=gm+"<div class=\"card\"><b>Your map is empty.</b><p>Answer a few questions in Practice. Every wrong idea you hold shows up here with a bar for how many times you fixed it.</p></div>";return}
+ks.sort(function(x,y){return S.h[y].s-S.h[x].s});
+h=gm+"<div class=\"card\"><b>"+fx+" of "+tot+" wrong ideas fixed after a hint</b><p class=\"small\">Ideas you were sure about but got wrong matter most. They are marked below.</p></div>";
+for(var b=0;b<ks.length;b++){var d=S.h[ks[b]],p=Math.round(100*d.f/d.s);
+h+="<div class=\"row\"><b>"+M[ks[b]].n+"</b><div class=\"bar\"><i style=\"width:"+p+"%\"></i></div><span class=\"small\">Seen "+d.s+"×, fixed "+d.f+"×"+(d.sure?" · "+d.sure+"× while sure":"")+"</span></div>";}
+h+=(!demo&&wk()?"<button class=\"go\" id=\"rt\">Retest my weak spots</button>":"");h+="<div class=\"card\"><b>Share my map</b><p class=\"small\">Send this code to your teacher or group. It holds only your misconception counts.</p><textarea id=\"cd\" readonly>"+btoa(JSON.stringify(S.h))+"</textarea></div><button class=\"go\" id=\"rs\">Reset my map</button>";
+$("app").innerHTML=h;
+$("cd").onclick=function(){this.select()};if($("rt"))$("rt").onclick=retest;
+$("rs").onclick=function(){if(this.getAttribute("data-a")){S={h:{},a:{},done:0};save();map()}else{this.setAttribute("data-a","1");this.textContent="Tap again to erase everything"}};
+}
+function setv(v){if(v==="p"&&demo){demo=false;loadReal()}if(v==="p"){Q=Q0.slice();QN=QN0.slice()}view=v;$("tp").setAttribute("aria-pressed",v==="p");$("tm").setAttribute("aria-pressed",v==="m");$("tc").setAttribute("aria-pressed",v==="c");if(v==="p"){i=0;go()}else if(v==="m")map();else cls()}
+$("tp").onclick=function(){setv("p")};
+$("tm").onclick=function(){setv("m")};
+$("tc").onclick=function(){setv("c")};
+$("hs").onclick=sample;
+$("hc").onclick=sclass;
+go();
+</script>
+</body>
+</html>
