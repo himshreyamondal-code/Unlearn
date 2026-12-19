@@ -11,7 +11,7 @@
 
 [**Live demo**]([YOUR GITHUB PAGES LINK]) · [**Demo video**]([YOUR YOUTUBE LINK]) · [**Devpost**]([YOUR DEVPOST LINK])
 
-![Unlearn thumbnail](docs/thumbnail.jpg)
+![Unlearn thumbnail](docs/thumbnail.jpeg)
 
 </div>
 
