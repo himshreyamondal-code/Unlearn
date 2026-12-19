@@ -9,7 +9,7 @@
 ![No backend](https://img.shields.io/badge/Backend-none-14213d)
 ![Built with](https://img.shields.io/badge/Built%20with-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-c8372d)
 
-[**Live demo**](https://himshreyamondal-code.github.io/Unlearn/) · [**Demo video**](https://youtu.be/_frK3JeptgI?si=H2TTTMGh8_TtQZGR) ·
+[**Live demo**](https://himshreyamondal-code.github.io/Unlearn/) · [**Demo video**](https://youtu.be/_frK3JeptgI?si=H2TTTMGh8_TtQZGR) · [**Dev Post**](https://devpost.com/software/unlearn-find-the-idea-behind-the-wrong-answer)
 
 ![Unlearn thumbnail](docs/thumbnail.jpeg)
 
